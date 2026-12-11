@@ -9,18 +9,17 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "rg-storage"
+    resource_group_name  = "rg-tfaccelerator-platform"
     storage_account_name = "rp233424323"
     container_name       = "docker-terraform-state"
     # key will be provided during init via -backend-config="key=${subscription}_${resource}.tfstate"
-    use_msi              = true
+    use_azuread_auth     = true
   }
 }
 
 provider "azurerm" {
   features {}
   subscription_id = var.target_subscription_id
-  use_msi         = true
 }
 
 resource "azurerm_virtual_network" "virtual_network" {
